@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#13203b" />
+  <title>আজিৰ ৰাশিফল | Assamese Rashifal</title>
+  <meta name="description" content="আজিৰ ১২টা ৰাশিৰ অসমীয়া ৰাশিফল, পাঁচাং, তিথি, নক্ষত্ৰ আৰু প্ৰতিকাৰ।" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="আজিৰ ৰাশিফল | Assamese Rashifal" />
+  <meta property="og:description" content="আজিৰ ১২টা ৰাশিৰ অসমীয়া ৰাশিফল, পাঁচাং, তিথি, নক্ষত্ৰ আৰু প্ৰতিকাৰ।" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f2efe9;
+      --surface: #f8f6f1;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #5a6478;
+      --accent: #14223d;
+      --accent-2: #213760;
+      --gold: #c9973b;
+      --gold-light: #e7c67e;
+      --gold-soft: rgba(201, 151, 59, 0.14);
+      --border: #e4ded2;
+      --shadow: 0 12px 32px rgba(19, 32, 59, 0.10);
+      --radius: 16px;
+      --font-as: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      --font-lat: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-as);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(201, 151, 59, 0.10), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(20, 34, 61, 0.08), transparent 45%),
+        var(--bg);
+      line-height: 1.45;
+      padding: 10px 10px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 430px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       Controls Bar (Hidden in Screenshot Mode)
+    ============================================================ */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 9px;
+      box-shadow: 0 2px 10px rgba(19, 32, 59, 0.05);
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn, .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 5px 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .icon-btn:active, .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: var(--accent);
+      color: #fdfaf2;
+    }
+
+    .pill-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ============================================================
+       Compact 12-Rashi Selector Grid (4x3 fits mobile cleanly)
+    ============================================================ */
+    .rashi-picker {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .rashi-chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .rashi-chip .sym {
+      font-size: 1.02rem;
+      line-height: 1.1;
+      color: var(--accent-2);
+    }
+
+    .rashi-chip .lbl {
+      font-size: 0.73rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .rashi-chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(20, 34, 61, 0.22);
+    }
+
+    .rashi-chip.active .sym {
+      color: var(--gold-light);
+    }
+
+    .rashi-chip.moon-sign::after {
+      content: "☾";
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 0.62rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .rashi-chip.active.moon-sign::after {
+      color: var(--gold-light);
+    }
+
+    /* ============================================================
+       Semantic Tone Pills (Soft Editorial Tints)
+    ============================================================ */
+    .tone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .tone-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       Screenshot-Ready Horoscope Card (Single Rashi)
+    ============================================================ */
+    .shot-card {
+      background: var(--card);
+      border: 1px solid #d9d1c2;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .shot-header {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(231, 198, 126, 0.16), transparent 50%),
+        linear-gradient(135deg, #111c33 0%, #1c2e54 65%, #243b69 100%);
+      color: #f9f7f2;
+      padding: 12px 14px 11px;
+      border-bottom: 2px solid var(--gold);
+      position: relative;
+    }
+
+    .shot-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: rgba(249, 247, 242, 0.86);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(231, 198, 126, 0.22);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.01em;
+    }
+
+    .date-tag {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .sign-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sign-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sign-orb {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f3d893, var(--gold));
+      color: #14223d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+    }
+
+    .sign-titles {
+      min-width: 0;
+    }
+
+    .sign-title-as {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.15;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sign-title-en {
+      font-family: var(--font-lat);
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: rgba(249, 247, 242, 0.78);
+    }
+
+    .moon-pill {
+      font-size: 0.63rem;
+      font-weight: 700;
+      background: rgba(231, 198, 126, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(231, 198, 126, 0.45);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .tone-badge {
+      padding: 4px 10px;
+      font-size: 0.73rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Panchang Strip */
+    .panchang-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 7px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p-item {
+      text-align: center;
+      min-width: 0;
+    }
+
+    .p-k {
+      font-size: 0.64rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .p-v {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Card Body */
+    .shot-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prediction-box {
+      background: var(--surface);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.91rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Always 2x2 on mobile to keep vertical height compact */
+    .aspects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .aspect-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+
+    .aspect-lbl {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .aspect-val {
+      font-size: 0.80rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.32;
+    }
+
+    /* Remedies */
+    .remedies-card {
+      background: rgba(20, 34, 61, 0.035);
+      border: 1px dashed #c8bca6;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .remedies-head {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .remedies-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.76rem;
+      line-height: 1.38;
+    }
+
+    .rem-row strong {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .shot-footer {
+      padding: 7px 14px 8px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       All 12 Rashis Default Overview (Editorial Mobile Sheet)
+    ============================================================ */
+    .all-view {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .all-view.active {
+      display: flex;
+    }
+
+    .single-view.hidden {
+      display: none;
+    }
+
+    .all-sheet {
+      background: var(--card);
+      border: 1px solid #d9d1c2;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .all-sheet-head {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(231, 198, 126, 0.16), transparent 50%),
+        linear-gradient(135deg, #111c33 0%, #1c2e54 65%, #243b69 100%);
+      color: #f9f7f2;
+      padding: 11px 13px;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .all-sheet-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .all-sheet-sub {
+      font-size: 0.69rem;
+      color: rgba(249, 247, 242, 0.82);
+    }
+
+    .all-date-pill {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(231, 198, 126, 0.35);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: #f9f7f2;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .all-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      padding: 9px;
+      background: var(--surface);
+    }
+
+    .mini-rashi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    }
+
+    .mini-rashi:active {
+      transform: scale(0.98);
+    }
+
+    .mini-rashi.moon-sign {
+      border-color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(201, 151, 59, 0.25);
+    }
+
+    .mini-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .mini-name {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .mini-emblem {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(20, 34, 61, 0.07);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      flex-shrink: 0;
+    }
+
+    .mini-rashi.moon-sign .mini-emblem {
+      background: var(--gold-soft);
+      color: #8f6517;
+    }
+
+    .mini-moon-tag {
+      font-size: 0.62rem;
+      color: #9b6c16;
+      font-weight: 700;
+    }
+
+    .mini-tone {
+      font-size: 0.60rem;
+      padding: 1.5px 6px;
+    }
+
+    .mini-text {
+      font-size: 0.71rem;
+      line-height: 1.35;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       Action Share Bar (PNG Download & WhatsApp Share)
+    ============================================================ */
+    .share-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 8px;
+      box-shadow: 0 2px 10px rgba(19, 32, 59, 0.05);
+    }
+
+    .wa-btn {
+      background: #16a34a;
+      border: 1px solid #15803d;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.97);
+    }
+
+    .wa-btn:disabled, .dl-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .dl-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.1s;
+    }
+
+    .dl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .url-banner {
+      padding: 6px 12px;
+      background: #14223d;
+      color: var(--gold-light);
+      font-family: var(--font-lat);
+      font-size: 0.64rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-wrap: anywhere;
+      gap: 5px;
+      letter-spacing: 0.01em;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(19, 32, 59, 0.94);
+      color: #f9f7f2;
+      border: 1px solid rgba(231, 198, 126, 0.45);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .helper-hint {
+      text-align: center;
+      font-size: 0.70rem;
+      color: var(--muted);
+      padding: 2px 6px;
+    }
+
+    @media (max-width: 360px) {
+      body { padding: 8px 8px 16px; }
+      .shot-header, .all-sheet-head { padding: 10px 11px; }
+      .shot-body { padding: 10px 11px; gap: 8px; }
+      .all-grid { padding: 7px; gap: 6px; }
+      .mini-rashi { padding: 6px 7px; }
+      .prediction-box { font-size: 0.86rem; padding: 8px 9px; }
+      .aspect-val { font-size: 0.77rem; }
+      .rashi-chip .lbl { font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- Top Controls -->
+    <div class="topbar">
+      <div class="date-nav">
+        <button type="button" class="icon-btn" id="prevDayBtn" aria-label="আগদিনা">◀</button>
+        <button type="button" class="icon-btn" id="todayBtn">আজি</button>
+        <button type="button" class="icon-btn" id="nextDayBtn" aria-label="পাছদিনা">▶</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="pill-btn active" id="modeAllBtn">১২ ৰাশি</button>
+        <button type="button" class="pill-btn" id="modeSingleBtn">এটা ৰাশি</button>
+      </div>
+    </div>
+
+    <!-- Share & Download Bar -->
+    <div class="share-bar">
+      <button type="button" class="dl-btn" id="downloadPngBtn" title="ফটো ডাউনলোড কৰক">⬇ ফটো ডাউনলোড</button>
+      <button type="button" class="wa-btn" id="shareWaBtn" title="WhatsApp ত ফটো আৰু লিংক শ্বেয়াৰ কৰক">📲 WhatsApp শ্বেয়াৰ</button>
+    </div>
+
+    <!-- Single Rashi View -->
+    <section class="single-view hidden" id="singleView">
+      <!-- 4x3 Rashi Selector -->
+      <div class="rashi-picker" id="rashiPicker" role="tablist" aria-label="ৰাশি বাছনি কৰক" style="margin-bottom: 10px;"></div>
+
+      <!-- Screenshot-Ready Card -->
+      <article class="shot-card" id="shotCard" aria-live="polite">
+        <header class="shot-header">
+          <div class="shot-brand-row">
+            <span class="brand-tag">☉ আজিৰ ৰাশিফল</span>
+            <span class="date-tag" id="cardDateText">—</span>
+          </div>
+          <div class="sign-row">
+            <div class="sign-main">
+              <div class="sign-orb" id="cardOrb">♈</div>
+              <div class="sign-titles">
+                <div class="sign-title-as">
+                  <span id="cardNameAs">মেষ</span>
+                  <span class="moon-pill" id="moonBadge" hidden>চন্দ্ৰ ৰাশি</span>
+                </div>
+                <div class="sign-title-en" id="cardNameEn">Aries • অধিপতি: মঙ্গল</div>
+              </div>
+            </div>
+            <div class="tone-pill tone-badge" id="cardTone">—</div>
+          </div>
+        </header>
+
+        <div class="panchang-strip">
+          <div class="p-item">
+            <div class="p-k">বাৰ</div>
+            <div class="p-v" id="pDay">—</div>
+          </div>
+          <div class="p-item">
+            <div class="p-k">তিথি</div>
+            <div class="p-v" id="pTithi">—</div>
+          </div>
+          <div class="p-item">
+            <div class="p-k">নক্ষত্ৰ</div>
+            <div class="p-v" id="pNakshatra">—</div>
+          </div>
+        </div>
+
+        <div class="shot-body">
+          <div class="prediction-box" id="cardPrediction">—</div>
+
+          <div class="aspects-grid">
+            <div class="aspect-card">
+              <div class="aspect-lbl">💼 কৰ্মজীৱন</div>
+              <div class="aspect-val" id="aspCareer">—</div>
+            </div>
+            <div class="aspect-card">
+              <div class="aspect-lbl">💰 অৰ্থনৈতিক</div>
+              <div class="aspect-val" id="aspFinance">—</div>
+            </div>
+            <div class="aspect-card">
+              <div class="aspect-lbl">❤️ প্ৰেম-সম্পৰ্ক</div>
+              <div class="aspect-val" id="aspLove">—</div>
+            </div>
+            <div class="aspect-card">
+              <div class="aspect-lbl">🌿 স্বাস্থ্য</div>
+              <div class="aspect-val" id="aspHealth">—</div>
+            </div>
+          </div>
+
+          <div class="remedies-card">
+            <div class="remedies-head">
+              <span>📿 আজিৰ প্ৰতিকাৰ</span>
+              <span id="remRulerTag" style="font-weight: 600; opacity: 0.85;"></span>
+            </div>
+            <div class="remedies-rows">
+              <div class="rem-row"><strong>মন্ত্ৰ:</strong> <span id="remMantra" lang="sa">—</span></div>
+              <div class="rem-row"><strong>দান:</strong> <span id="remDonation">—</span></div>
+              <div class="rem-row"><strong>দিন বিশেষ:</strong> <span id="remDay">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="shot-footer">
+          <span id="footerYoga">যোগ: —</span>
+          <span>পাঁচাং ভিত্তিক সাধাৰণ মাৰ্গদৰ্শন</span>
+        </footer>
+        <div class="url-banner" id="singleUrlBanner"></div>
+      </article>
+    </section>
+
+    <!-- All 12 Rashis Compact View (Default Screen) -->
+    <section class="all-view active" id="allView" aria-label="সকলো ১২টা ৰাশিৰ সংক্ষিপ্ত ৰাশিফল">
+      <div class="all-sheet">
+        <header class="all-sheet-head">
+          <div>
+            <div class="all-sheet-title">☉ আজিৰ ১২ ৰাশিফল</div>
+            <div class="all-sheet-sub" id="allSubMeta">—</div>
+          </div>
+          <div class="all-date-pill" id="allDateText">—</div>
+        </header>
+        <div class="panchang-strip">
+          <div class="p-item">
+            <div class="p-k">বাৰ</div>
+            <div class="p-v" id="allPDay">—</div>
+          </div>
+          <div class="p-item">
+            <div class="p-k">তিথি</div>
+            <div class="p-v" id="allPTithi">—</div>
+          </div>
+          <div class="p-item">
+            <div class="p-k">নক্ষত্ৰ</div>
+            <div class="p-v" id="allPNakshatra">—</div>
+          </div>
+        </div>
+        <div class="all-grid" id="allGrid"></div>
+        <footer class="shot-footer">
+          <span>সবিশেষ চাবলৈ যিকোনো ৰাশিত টিপক</span>
+          <span id="allFooterYoga">যোগ: —</span>
+        </footer>
+        <div class="url-banner" id="allUrlBanner"></div>
+      </div>
+    </section>
+
+    <div class="helper-hint">টিপছ: WhatsApp ত ফটো আৰু এপ্পৰ লিংক একেলগে পঠিয়াবলৈ <strong>📲 WhatsApp শ্বেয়াৰ</strong> টিপক।</div>
+  </main>
+
+  <div class="toast" id="shareToast" role="status" aria-live="polite"></div>
+
+  <!-- Scoped Panchang Engine (cleanly encapsulated from AASRASH.js) -->
+  <script>
+    const PanchangEngine = (function () {
+      const d2r = Math.PI / 180;
+      const r2d = 180 / Math.PI;
+
+      const zn = ["মেষ", "বৃষ", "মিথুন", "কৰ্কট", "সিংহ", "কন্যা", "তুলা", "বৃশ্চিক", "ধনু", "মকৰ", "কুম্ভ", "মীন"];
+      const wd = ["দেওবাৰ", "সোমবাৰ", "মঙলবাৰ", "বুধবাৰ", "বৃহস্পতিবাৰ", "শুক্ৰবাৰ", "শনিবাৰ"];
+      const naks = ["অশ্বিনী", "ভৰণী", "কৃত্তিকা", "ৰোহিনী", "মৃগশিৰা", "আর্দ্রা", "পুনর্বসু", "পুষ্যা", "অশ্লেষা", "মঘা", "পূর্ব ফালগুনী", "উত্তৰ ফালগুনী", "হস্তা", "চিত্রা", "স্বাতী", "বিশাখা", "অনুৰাধা", "জ্যেষ্ঠা", "মুলা", "পূর্বাষাঢ়া", "উত্তৰষাঢ়া", "শ্রবণা", "ধনিষ্ঠা", "শতভিষা", "পূৰ্ব-ভাদ্রপদ", "উত্তৰ-ভাদ্রপদ", "ৰেৱতী"];
+      const tith = ["শুক্লা প্রতিপদ", "শুক্লা দ্বিতীয়া", "শুক্লা তৃতীয়া", "শুক্লা চতুর্থী", "শুক্লা পঞ্চমী", "শুক্লা ষষ্ঠী", "শুক্লা সপ্তমী", "শুক্লা অষ্টমী", "শুক্লা নবমী", "শুক্লা দশমী", "শুক্লা একাদশী", "শুক্লা দ্বাদশী", "শুক্লা ত্রয়োদশী", "শুক্লা চতুর্দশী", "পূর্ণিমা", "কৃষ্ণ প্রতিপদ", "কৃষ্ণ দ্বিতীয়া", "কৃষ্ণ তৃতীয়া", "কৃষ্ণ চতুর্থী", "কৃষ্ণ পঞ্চমী", "কৃষ্ণ ষষ্ঠী", "কৃষ্ণ সপ্তমী", "কৃষ্ণ অষ্টমী", "কৃষ্ণ নবমী", "কৃষ্ণ দশমী", "কৃষ্ণ একাদশী", "কৃষ্ণ দ্বাদশী", "কৃষ্ণ ত্রয়োদশী", "কৃষ্ণ চতুর্দশী", "অমাবস্যা"];
+      const kar = ["বৱ", "বালৱ", "কৌলৱ", "তৈতিল", "গৰ", "ৱণিজ", "বিষ্টি", "শকুনি", "চতুষ্পাদ", "নাগ", "কিংস্তুঘ্ন"];
+      const yog = ["বিষ্কম্ভ", "প্রীতি", "আয়ুষ্মান", "সৌভাগ্য", "শোভন", "অতিগণ্ড", "সুকর্মা", "ধৃতি", "শূল", "গণ্ড", "বৃদ্ধি", "ধ্ৰুৱ", "ব্যাঘাত", "হর্ষণ", "বজ্র", "সিদ্ধি", "ব্যতিপাত", "বৰিয়ান", "পৰিঘ", "শিব", "সিদ্ধ", "সাধ্য", "শুভ", "শুক্ল", "ব্রহ্মা", "ইন্দ্র", "বৈধৃতি"];
+
+      const corrMoon = [
+        [0, 0, 0, 4, 13.902], [0, 0, 0, 2, 2369.912], [1, 0, 0, 4, 1.979], [1, 0, 0, 2, 191.953],
+        [1, 0, 0, 0, 22639.500], [1, 0, 0, -2, -4586.465], [1, 0, 0, -4, -38.428], [1, 0, 0, -6, -0.393],
+        [0, 1, 0, 4, -0.289], [0, 1, 0, 2, -24.420], [0, 1, 0, 0, -668.146], [0, 1, 0, -2, -165.145],
+        [0, 1, 0, -4, -1.877], [0, 0, 0, 3, 0.403], [0, 0, 0, 1, -125.154], [2, 0, 0, 4, 0.213],
+        [2, 0, 0, 2, 14.387], [2, 0, 0, 0, 769.016], [2, 0, 0, -2, -211.656], [2, 0, 0, -4, -30.773],
+        [2, 0, 0, -6, -0.570], [1, 1, 0, 2, -2.921], [1, 1, 0, 0, -109.673], [1, 1, 0, -2, -205.962],
+        [1, 1, 0, -4, -4.391], [1, -1, 0, 4, 0.283], [1, -1, 0, 2, 14.577], [1, -1, 0, 0, 147.687],
+        [1, -1, 0, -2, 28.475], [1, -1, 0, -4, 0.636], [0, 2, 0, 2, -0.189], [0, 2, 0, 0, -7.486],
+        [0, 2, 0, -2, -8.096], [0, 0, 2, 2, -5.741], [0, 0, 2, 0, -411.608], [0, 0, 2, -2, -55.173],
+        [0, 0, 2, -4, 0.025], [1, 0, 0, 1, -8.466], [1, 0, 0, -1, 18.609], [1, 0, 0, -3, 3.215],
+        [0, 1, 0, 1, 18.023], [0, 1, 0, -1, 0.560], [3, 0, 0, 2, 1.060], [3, 0, 0, 0, 36.124],
+        [3, 0, 0, -2, -13.193], [3, 0, 0, -4, -1.187], [3, 0, 0, -6, -0.293], [2, 1, 0, 2, -0.290],
+        [2, 1, 0, 0, -7.649], [2, 1, 0, -2, -8.627], [2, 1, 0, -4, -2.740], [2, -1, 0, 2, 1.181],
+        [2, -1, 0, 0, 9.703], [2, -1, 0, -2, -2.494], [2, -1, 0, -4, 0.360], [1, 2, 0, 0, -1.167],
+        [1, 2, 0, -2, -7.412], [1, 2, 0, -4, -0.311], [1, -2, 0, 2, 0.757], [1, -2, 0, 0, 2.580],
+        [1, -2, 0, -2, 2.533], [0, 3, 0, -2, -0.344], [1, 0, 2, 2, -0.992], [1, 0, 2, 0, -45.099],
+        [1, 0, 2, -2, -0.179], [1, 0, -2, 2, -6.382], [1, 0, -2, 0, 39.528], [1, 0, -2, -2, 9.366],
+        [0, 1, 2, 0, 0.415], [0, 1, 2, -2, -2.152], [0, 1, -2, 2, -1.440], [0, 1, -2, -2, 0.384],
+        [2, 0, 0, 1, -0.586], [2, 0, 0, -1, 1.750], [2, 0, 0, -3, 1.225], [1, 1, 0, 1, 1.267],
+        [1, -1, 0, -1, -1.089], [0, 0, 2, -1, 0.584], [4, 0, 0, 0, 1.938], [4, 0, 0, -2, -0.952],
+        [3, 1, 0, 0, -0.551], [3, 1, 0, -2, -0.482], [3, -1, 0, 0, 0.681], [2, 0, 2, 0, -3.996],
+        [2, 0, 2, -2, 0.557], [2, 0, -2, 2, -0.459], [2, 0, -2, 0, -1.298], [2, 0, -2, -2, 0.538],
+        [1, 1, -2, -2, 0.426], [1, -1, 2, 0, -0.304], [1, -1, -2, 2, -0.372], [0, 0, 4, 0, 0.418],
+        [2, -1, 0, -1, -0.352]
+      ];
+
+      const corrMoon2 = [
+        [0.127, 0, 0, 0, 6], [-0.151, 0, 2, 0, -4], [-0.085, 0, 0, 2, 4], [0.150, 0, 1, 0, 3],
+        [-0.091, 2, 1, 0, -6], [-0.103, 0, 3, 0, 0], [-0.301, 1, 0, 2, -4], [0.202, 1, 0, -2, -4],
+        [0.137, 1, 1, 0, -1], [0.233, 1, 1, 0, -3], [-0.122, 1, -1, 0, 1], [-0.276, 1, -1, 0, -3],
+        [0.255, 0, 0, 2, 1], [0.254, 0, 0, 2, -3], [-0.100, 3, 1, 0, -4], [-0.183, 3, -1, 0, -2],
+        [-0.297, 2, 2, 0, -2], [-0.161, 2, 2, 0, -4], [0.197, 2, -2, 0, 0], [0.254, 2, -2, 0, -2],
+        [-0.250, 1, 3, 0, -2], [-0.123, 2, 0, 2, 2], [0.173, 2, 0, -2, -4], [0.263, 1, 1, 2, 0],
+        [0.130, 3, 0, 0, -1], [0.113, 5, 0, 0, 0], [0.092, 3, 0, 2, -2]
+      ];
+
+      function fix360(v) {
+        v = v % 360;
+        return v < 0 ? v + 360 : v;
+      }
+
+      function mdy2julian(m, d, y) {
+        const im = 12 * (y + 4800) + m - 3;
+        let j = (2 * (im - Math.floor(im / 12) * 12) + 7 + 365 * im) / 12;
+        j = Math.floor(j) + d + Math.floor(im / 48) - 32083;
+        if (j > 2299171) j += Math.floor(im / 4800) - Math.floor(im / 1200) + 38;
+        return j - 0.5;
+      }
+
+      function calDataParts(jd) {
+        const z1 = jd + 0.5;
+        const z2 = Math.floor(z1);
+        const f = z1 - z2;
+        let a = z2;
+        if (z2 >= 2299161) {
+          const alf = Math.floor((z2 - 1867216.25) / 36524.25);
+          a = z2 + 1 + alf - Math.floor(alf / 4);
+        }
+        const b = a + 1524;
+        const c = Math.floor((b - 122.1) / 365.25);
+        const d = Math.floor(365.25 * c);
+        const e = Math.floor((b - d) / 30.6001);
+        const days = b - d - Math.floor(30.6001 * e) + f;
+        const kday = Math.floor(days);
+        const kmon = e < 13.5 ? e - 1 : e - 13;
+        const kyear = kmon > 2.5 ? c - 4716 : c - 4715;
+        const hh1 = (days - kday) * 24;
+        const khr = Math.floor(hh1);
+        const ksekTotal = (hh1 - khr) * 60;
+        const kmin = Math.floor(ksekTotal);
+        const ksek = Math.floor((ksekTotal - kmin) * 60);
+        return { kyear, kmon, kday, date: new Date(kyear, kmon - 1, kday, khr, kmin, ksek, 0) };
+      }
+
+      function dTime(jd) {
+        const efdt = [124, 85, 62, 48, 37, 26, 16, 10, 9, 10, 11, 11, 12, 13, 15, 16, 17, 17, 13.7, 12.5, 12, 7.5, 5.7, 7.1, 7.9, 1.6, -5.4, -5.9, -2.7, 10.5, 21.2, 24, 24.3, 29.2, 33.2, 40.2, 50.5, 56.9, 65.7, 75.5];
+        const { kyear, kmon, kday } = calDataParts(jd);
+        const dgod = kyear + (kmon - 1) / 12 + (kday - 1) / 365.25;
+        const t = (jd - 2378497) / 36525;
+        let dt = 0;
+        if (dgod >= 1620 && dgod < 2010) {
+          const i1 = Math.floor((dgod - 1620) / 10);
+          const di = dgod - (1620 + i1 * 10);
+          dt = efdt[i1] + ((efdt[i1 + 1] - efdt[i1]) * di) / 10;
+        } else if (dgod >= 2010) {
+          dt = 25.5 * t * t - 39;
+        } else if (dgod >= 948) {
+          dt = 25.5 * t * t;
+        } else {
+          dt = 1361.7 + 320 * t + 44.3 * t * t;
+        }
+        return dt / 3600;
+      }
+
+      function kepler(mDeg, ex, errDeg) {
+        const m = mDeg * d2r;
+        const err = errDeg * d2r;
+        let u0 = m;
+        let delta = 1;
+        let guard = 0;
+        while (Math.abs(delta) >= err && guard++ < 50) {
+          delta = (m + ex * Math.sin(u0) - u0) / (1 - ex * Math.cos(u0));
+          u0 += delta;
+        }
+        return u0;
+      }
+
+      function nutation(jd) {
+        const t = (jd - 2415020) / 36525;
+        const t2 = t * t;
+        const ls = (279.6967 + 36000.7689 * t + 0.000303 * t2) * d2r;
+        const l = (270.4341639 + 481267.8831417 * t - 0.0011333333 * t2) * d2r;
+        const ms = (358.4758333333334 + 35999.04974999958 * t - t2 * 1.500000059604645e-4) * d2r;
+        const ml = (296.1046083333757 + 477198.8491083336 * t + 0.0091916667090522 * t2) * d2r;
+        const d = (350.7374861110581 + 445267.1142166667 * t - t2 * 1.436111132303874e-3) * d2r;
+        const om = (259.1832750002543 - 1934.142008333206 * t + 0.0020777778 * t2) * d2r;
+        const d2 = d * d, l2 = l * l, ls2 = ls * ls;
+
+        let nut = (-17.2327 - 0.01737 * t) * Math.sin(om);
+        nut += 0.2088 * Math.sin(2.0 * om);
+        nut += 0.0675 * Math.sin(ml);
+        nut -= 0.0149 * Math.sin(ml - d2);
+        nut -= 0.0342 * Math.sin(l2 - om);
+        nut += 0.0114 * Math.sin(l2 - ml);
+        nut -= 0.2037 * Math.sin(l2);
+        nut -= 0.0261 * Math.sin(l2 + ml);
+        nut += 0.0124 * Math.sin(ls2 - om);
+        nut += 0.0214 * Math.sin(ls2 - ms);
+        nut -= 1.2729 * Math.sin(ls2);
+        nut -= 0.0497 * Math.sin(ls2 + ms);
+        nut += 0.1261 * Math.sin(ms);
+        return nut / 3600.0;
+      }
+
+      function calcayan(jd) {
+        const t = (jd - 2415020) / 36525;
+        const om = 259.183275 - 1934.142008333206 * t + 0.0020777778 * t * t + 0.0000022222222 * t * t * t;
+        const ls = 279.696678 + 36000.76892 * t + 0.0003025 * t * t;
+        let aya = 17.23 * Math.sin(d2r * om) + 1.27 * Math.sin(d2r * ls * 2) - (5025.64 + 1.11 * t) * t;
+        return (aya - 80861.27) / 3600.0;
+      }
+
+      function moon(jd) {
+        const tdays = jd - 2415020;
+        const t = tdays / 36525;
+        const t2 = t * t;
+        const t3 = t2 * t;
+
+        let l = 270.4337361 + 13.176396544528099 * tdays - 5.86 * t2 / 3600 + 0.0068 * t3 / 3600;
+        let d = 350.7374861110581 + 445267.1142166667 * t - t2 * 1.436111132303874e-3 + 0.0000018888889 * t3;
+        const pe = 334.329556 + 14648522.52 * t / 3600 - 37.17 * t2 / 3600 - 0.045 * t3 / 3600;
+        let ms = 358.4758333333334 + 35999.04974999958 * t - t2 * 1.500000059604645e-4 - t3 * 3.3333333623078e-6;
+        let ml = fix360(l - pe);
+        const om = 259.183275 - 6962911.23 * t / 3600 + 7.48 * t2 / 3600 + 0.008 * t3 / 3600;
+        let f = fix360(l - om);
+
+        const r2rad = 360.0 * d2r;
+        const tb = tdays * 1e-12;
+        const t2c = tdays * tdays * 1e-16;
+        const a1 = Math.sin(r2rad * (0.53733431 - 10104982 * tb + 191 * t2c));
+        const a2 = Math.sin(r2rad * (0.71995354 - 147094228 * tb + 43 * t2c));
+        const c2 = Math.cos(r2rad * (0.71995354 - 147094228 * tb + 43 * t2c));
+        const a3 = Math.sin(r2rad * (0.14222222 + 1536238 * tb));
+        const a4 = Math.sin(r2rad * (0.48398132 - 147269147 * tb + 43 * t2c));
+        const c4 = Math.cos(r2rad * (0.48398132 - 147269147 * tb + 43 * t2c));
+        const a5 = Math.sin(r2rad * (0.52453688 - 147162675 * tb + 43 * t2c));
+        const a6 = Math.sin(r2rad * (0.84536324 - 11459387 * tb));
+        const a7 = Math.sin(r2rad * (0.23363774 + 1232723 * tb + 191 * t2c));
+        const a8 = Math.sin(r2rad * (0.58750000 + 9050118 * tb));
+        const a9 = Math.sin(r2rad * (0.61043085 - 67718733 * tb));
+
+        const dlm = 0.84 * a3 + 0.31 * a7 + 14.27 * a1 + 7.261 * a2 + 0.282 * a4 + 0.237 * a6;
+        const dpm = -2.1 * a3 - 2.076 * a2 - 0.840 * a4 - 0.593 * a6;
+        const dkm = 0.63 * a3 + 95.96 * a2 + 15.58 * a4 + 1.86 * a5;
+        const dls = -6.4 * a3 - 0.27 * a8 - 1.89 * a6 + 0.20 * a9;
+        let dgc = (-4.318 * c2 - 0.698 * c4) / 3600.0 / 360.0;
+        dgc = 1.000002708 + 139.978 * dgc;
+
+        ml = d2r * (ml + (dlm - dpm) / 3600.0);
+        ms = d2r * (ms + dls / 3600.0);
+        f = d2r * (f + (dlm - dkm) / 3600.0);
+        d = d2r * (d + (dlm - dls) / 3600.0);
+
+        let lk = 0;
+        let lk1 = 0;
+        const i1corr = 1.0 - 6.8320e-8 * tdays;
+        const i2corr = dgc * dgc;
+
+        for (let i = 0; i < corrMoon.length; i++) {
+          const [mlcor, mscor, fcor, dcor, lcor] = corrMoon[i];
+          const arg = mlcor * ml + mscor * ms + fcor * f + dcor * d;
+          let sinarg = Math.sin(arg);
+          if (mscor !== 0) {
+            sinarg *= i1corr;
+            if (mscor === 2 || mscor === -2) sinarg *= i1corr;
+          }
+          if (fcor !== 0) sinarg *= i2corr;
+          lk += lcor * sinarg;
+        }
+        for (let i = 0; i < corrMoon2.length; i++) {
+          const [l2c, ml2, ms2, f2, d2c] = corrMoon2[i];
+          lk1 += l2c * Math.sin(ml2 * ml + ms2 * ms + f2 * f + d2c * d);
+        }
+
+        let dlid = 0.822 * Math.sin(r2rad * (0.32480 - 0.0017125594 * tdays));
+        dlid += 0.307 * Math.sin(r2rad * (0.14905 - 0.0034251187 * tdays));
+        dlid += 0.348 * Math.sin(r2rad * (0.68266 - 0.0006873156 * tdays));
+        dlid += 0.662 * Math.sin(r2rad * (0.65162 + 0.0365724168 * tdays));
+        dlid += 0.643 * Math.sin(r2rad * (0.88098 - 0.0025069941 * tdays));
+        dlid += 1.137 * Math.sin(r2rad * (0.85823 + 0.0364487270 * tdays));
+        dlid += 0.436 * Math.sin(r2rad * (0.71892 + 0.0362179180 * tdays));
+        dlid += 0.327 * Math.sin(r2rad * (0.97639 + 0.0001734910 * tdays));
+
+        const raw = l + nutation(jd) + (dlm + lk + lk1 + dlid) / 3600.0;
+        return { lon: fix360(raw), raw };
+      }
+
+      function sun(jd) {
+        const tdays = jd - 2415020;
+        const t = tdays / 36525;
+        const t2 = t * t;
+        const t3 = t2 * t;
+
+        const ls = 279.696678 + 0.9856473354 * tdays + 1.089 * t2 / 3600;
+        const pes = 101.220833 + 6189.03 * t / 3600 + 1.63 * t2 / 3600 + 0.012 * t3 / 3600;
+        const ms = fix360(ls - pes + 180);
+        const g = ms + (0.266 * Math.sin((31.8 + 119.0 * t) * d2r) + 6.40 * Math.sin((231.19 + 20.2 * t) * d2r) + (1.882 - 0.016 * t) * Math.sin((57.24 + 150.27 * t) * d2r)) / 3600.0;
+        const ex = 0.01675104 - 0.0000418 * t - 0.000000126 * t2;
+
+        const u = kepler(g, ex, 0.0000003);
+        const b = Math.sqrt((1 + ex) / (1 - ex));
+        let truanom = Math.abs(Math.PI - u) < 1.0e-10 ? u : 2.0 * Math.atan(b * Math.tan(u / 2));
+        truanom = fix360(truanom * r2d);
+
+        const u1 = (153.23 + 22518.7541 * t) * d2r;
+        const u2 = (216.57 + 45037.5082 * t) * d2r;
+        const u3 = (312.69 + 32964.3577 * t) * d2r;
+        const u4 = (350.74 + 445267.1142 * t - 0.00144 * t2) * d2r;
+        const u6 = (353.4 + 65928.71550000001 * t) * d2r;
+        const u5 = (315.6 + 893.3 * t) * d2r;
+
+        let dl = 0.00134 * Math.cos(u1) + 0.00154 * Math.cos(u2) + 0.002 * Math.cos(u3) + 0.00179 * Math.sin(u4) + 0.202 * Math.sin(u5) / 3600;
+        let dr = 0.00000543 * Math.sin(u1) + 0.00001575 * Math.sin(u2) + 0.00001627 * Math.sin(u3) + 0.00003076 * Math.cos(u4) + 9.26999999e-6 * Math.sin(u6);
+
+        const il = ls + dl + truanom - ms;
+        const r1 = 1.0000002 * (1 - ex * ex) / (1 + ex * Math.cos(truanom * d2r));
+        const rs = r1 + dr;
+        const ab = (20.496 * (1 - ex * ex) / rs) / 3600;
+        const raw = il + nutation(jd) - ab;
+        return { lon: fix360(raw), raw };
+      }
+
+      function weekDay(jd) {
+        let jd0 = Math.floor(jd) + 0.5;
+        if (jd < jd0) jd0 -= 1;
+        const jdn = jd0 + 1.5;
+        const dn1 = Math.floor(jdn / 7) * 7;
+        return Math.floor(jdn - dn1);
+      }
+
+      function calculate(dateObj) {
+        const day = dateObj.getDate();
+        const mon = dateObj.getMonth() + 1;
+        const year = dateObj.getFullYear();
+        const hr = dateObj.getHours() + dateObj.getMinutes() / 60 + dateObj.getSeconds() / 3600;
+        const tzone = -dateObj.getTimezoneOffset() / 60;
+
+        const jdlt = mdy2julian(mon, day + hr / 24, year);
+        const n_wday = weekDay(jdlt);
+
+        const jd0 = mdy2julian(mon, day, year);
+        const jdut = jd0 + (hr - tzone) / 24;
+        const dt = dTime(jdut);
+        const jd = jdut + dt / 24;
+
+        const ayanamsa = calcayan(jd);
+        const mRes = moon(jd);
+        const sRes = sun(jd);
+
+        const dmoonYoga = mRes.raw + ayanamsa - 491143.07698973856;
+        const dsunYoga = sRes.raw + ayanamsa - 36976.91240579201;
+        let n_yoga = ((dmoonYoga + dsunYoga) * 6) / 80;
+        while (n_yoga < 0) n_yoga += 27;
+        while (n_yoga >= 27) n_yoga -= 27;
+        n_yoga = Math.floor(n_yoga);
+
+        const LmoonSid = fix360(mRes.lon + ayanamsa);
+        const n_naksh = Math.floor((LmoonSid * 6) / 80) % 27;
+
+        let diff = mRes.lon - sRes.lon;
+        if (diff < 0) diff += 360;
+        if (diff >= 360) diff -= 360;
+        const n_tithi = Math.floor(diff / 12) % 30;
+
+        const nk = Math.floor(diff / 6);
+        let n_karana = 0;
+        if (nk === 0) n_karana = 10;
+        else if (nk >= 57) n_karana = nk - 50;
+        else n_karana = (nk - 1) % 7;
+
+        const rashiIdx = Math.floor(LmoonSid / 30) % 12;
+
+        return {
+          Day: { name: wd[n_wday], index: n_wday },
+          Tithi: { name: tith[n_tithi], index: n_tithi },
+          Nakshatra: { name: naks[n_naksh], index: n_naksh },
+          Yoga: { name: yog[n_yoga], index: n_yoga },
+          Karna: { name: kar[n_karana], index: n_karana },
+          Raasi: { name: zn[rashiIdx], index: rashiIdx }
+        };
+      }
+
+      return { calculate };
+    })();
+
+    // ============================================================
+    // Assamese Horoscope Content & Deterministic Predictor
+    // ============================================================
+    const TONES = {
+      excellent: { label: "অতি শুভ", bg: "#ecfdf5", text: "#065f46", border: "#a7f3d0", dot: "#10b981" },
+      good: { label: "শুভ", bg: "#eff6ff", text: "#1e40af", border: "#bfdbfe", dot: "#3b82f6" },
+      average: { label: "মিশ্ৰিত", bg: "#fffbeb", text: "#92400e", border: "#fde68a", dot: "#f59e0b" },
+      challenging: { label: "সাবধান", bg: "#fef2f2", text: "#991b1b", border: "#fecaca", dot: "#ef4444" }
+    };
+
+    const PREDICTIONS = {
+      excellent: [
+        "আজি গ্ৰহদশা আপোনাৰ অনুকূল। নতুন কাম আৰম্ভ কৰিব পাৰে; সূৰ্য্য আৰু বৃহস্পতিৰ দৃষ্টিয়ে সফলতা দিব।",
+        "চন্দ্ৰ আৰু শুক্ৰৰ শুভ সংযোগৰ বাবে আজি আপোনাৰ কামত সফলতা আহিব। পাৰিবাৰিক বিষয়ত আনন্দ লাভ।",
+        "বৃহস্পতিৰ কৃপাত আজি আৰ্থিক লাভৰ সম্ভাৱনা। নতুন বিনিয়োগৰ বাবে দিনটো উত্তম।",
+        "সূৰ্য্য আৰু চন্দ্ৰৰ মিলনত ব্যক্তিত্বৰ প্ৰভাৱ বৃদ্ধি পাব। নেতৃত্বৰ দক্ষতা দেখুৱাব পাৰিব।",
+        "বৃহস্পতি আৰু শুক্ৰৰ দৃষ্টিয়ে সামাজিক মৰ্যাদা বৃদ্ধি কৰিব। সন্মান লাভৰ যোগ।",
+        "মঙ্গলৰ শুভ দৃষ্টিত সাহস আৰু শক্তি বাঢ়িব। কঠিন সমস্যাও সহজে সমাধান হ'ব।",
+        "চন্দ্ৰৰ অনুকূল প্ৰভাৱত সৃজনশীলতা বৃদ্ধি পাব। কলা-সংস্কৃতিৰ ক্ষেত্ৰত সফলতা।",
+        "বুধ আৰু গুৰুৰ মিলনত বুদ্ধি আৰু জ্ঞানৰ বিকাশ হ'ব। শিক্ষাৰ ক্ষেত্ৰত ভাল ফল।",
+        "শুক্ৰৰ শুভ দৃষ্টিত প্ৰেম আৰু সম্পৰ্কত মধুৰতা বাঢ়িব। ঘৰুৱা জীৱনত সুখ।",
+        "সূৰ্য্যৰ প্ৰভাৱত আত্মবিশ্বাস বৃদ্ধি পাব। প্ৰতিযোগিতাত জয়লাভৰ সম্ভাৱনা।",
+        "শনিৰ শুভ দৃষ্টিত দীৰ্ঘদিনীয়া সমস্যাৰ সমাধান হ'ব। মানসিক সকাহ পাব।",
+        "চন্দ্ৰ আৰু বুধৰ মিলনত সঠিক সিদ্ধান্ত ল'ব পাৰিব। কামত স্পষ্টতা থাকিব।",
+        "বৃহস্পতি আৰু শনিৰ সংযোগত ধৈৰ্য্য আৰু জ্ঞানৰ ফল লাভ হ'ব। স্থায়ী সফলতা।",
+        "বুধ আৰু শুক্ৰৰ মিলনত বুদ্ধি আৰু কৌশলেৰে ব্যৱসায়ত বিশেষ লাভ।",
+        "মঙ্গল আৰু বৃহস্পতিৰ সংযোগত কৰ্ম আৰু ভাগ্যৰ সমন্বয়। জ্যেষ্ঠজনৰ সহায় পাব।",
+        "বৃহস্পতি আৰু চন্দ্ৰৰ মিলনত ভাগ্য অনুকূল থাকিব। মানসিক শান্তি লাভ।"
+      ],
+      good: [
+        "মঙ্গল আৰু বুধৰ মিলনত কৰ্মক্ষেত্ৰত অগ্ৰগতি হ'ব। সহকৰ্মীৰ সহযোগিতা পাব।",
+        "কিছু বাধা থাকিলেও চন্দ্ৰৰ কৃপাত সামগ্ৰিকভাৱে দিনটো শুভ যাব।",
+        "গুৰুৰ দৃষ্টিৰ বাবে জ্ঞান আৰু শিক্ষাৰ ক্ষেত্ৰত সফলতা। পৰীক্ষাত ভাল ফল।",
+        "চন্দ্ৰৰ মধ্যম দৃষ্টিত মানসিক স্থিৰতা বজাই থাকিব। চিন্তা-ভাৱনাত স্পষ্টতা।",
+        "বুধৰ প্ৰভাৱত যোগাযোগৰ দক্ষতা বাঢ়িব। আলোচনা-বিলোচনাত সফলতা।",
+        "শুক্ৰৰ মধ্যম দৃষ্টিত সামাজিক সম্পৰ্ক উন্নত হ'ব। নতুন বন্ধুত্ব গঢ়ি উঠিব।",
+        "সূৰ্য্যৰ অনুকূলতাত আত্মসম্মান বজাই থাকিব। আত্মীয়-স্বজনৰ সমৰ্থন পাব।",
+        "মঙ্গলৰ দৃষ্টিত শাৰীৰিক শক্তি আৰু অধ্যৱসায় থাকিব। কাম সময়মতে সম্পূৰ্ণ হ'ব।",
+        "বৃহস্পতিৰ প্ৰভাৱত নৈতিকতা আৰু সততাৰ বাবে প্ৰশংসা লাভ কৰিব।",
+        "শনিৰ মধ্যম দৃষ্টিত দায়িত্ববোধ বাঢ়িব। কৰ্তব্য পালনত সফলতা।",
+        "চন্দ্ৰ আৰু বুধৰ সংযোগত স্মৃতিশক্তি বাঢ়িব। অধ্যয়নত মন বহিব।",
+        "মঙ্গল আৰু শনিৰ সমন্বয়ত পৰিশ্ৰমৰ উচিত ফল লাভ। ধীৰে ধীৰে উন্নতি।",
+        "বৃহস্পতি আৰু শুক্ৰৰ সংযোগত সামাজিক অনুষ্ঠানত সন্মান বৃদ্ধি পাব।",
+        "শুক্ৰ আৰু বুধৰ সংযোগত শিল্প-সাহিত্য বা ব্যৱসায়ত আগবাঢ়িব পাৰিব।"
+      ],
+      average: [
+        "ৰাহু-কেতুৰ প্ৰভাৱত মনৰ অস্থিৰতা হ'ব পাৰে। ডাঙৰ সিদ্ধান্ত আজি এৰাই চলক।",
+        "শনিয়ে কিছু পলম ঘটাব পাৰে, কিন্তু ধৈৰ্য্য ধৰি কাম কৰিলে সমাধান ওলাব।",
+        "মঙ্গলৰ প্ৰভাৱত অযথা বিতৰ্ক এৰাই চলক। কথাবতৰাত সংযম ৰাখক।",
+        "বুধৰ মিশ্ৰিত প্ৰভাৱত ভুল বুজাবুজি হ'ব পাৰে। যিকোনো কাগজ ভালদৰে পঢ়ি চাব।",
+        "শুক্ৰৰ মধ্যম প্ৰভাৱত সম্পৰ্কত সামান্য মনোমালিন্য হ'ব পাৰে। ধৈৰ্য্য ৰাখক।",
+        "সূৰ্য্যৰ তীব্ৰ প্ৰভাৱত জ্যেষ্ঠজনৰ সৈতে মতভেদ হ'ব পাৰে। বিনয়ী হওক।",
+        "চন্দ্ৰৰ অস্থিৰতাত মনত উদ্বেগ আহিব পাৰে। প্ৰাণায়াম বা জিৰণি লওক।",
+        "কামৰ হেঁচা থাকিলেও পৰিকল্পিতভাৱে আগবাঢ়িলে দিনটো সহজ হ'ব।",
+        "অপ্ৰয়োজনীয় খৰচৰ পৰা বিৰত থাকক। বাস্তৱবাদী চিন্তাক প্ৰাধান্য দিয়ক।",
+        "ভ্ৰমণ বা যাতায়াতত সাৱধান হওক। সময় লৈ ঘৰৰ পৰা ওলাব।",
+        "প্ৰমাণ নোহোৱাকৈ কাৰো কথা বিশ্বাস নকৰিব। নিজৰ বিচাৰ-বুদ্ধি ব্যৱহাৰ কৰক।",
+        "শাৰীৰিক ভাগৰ অনুভৱ হ'ব পাৰে। পৰ্যাপ্ত টোপনি আৰু বিশ্ৰাম লওক।"
+      ],
+      challenging: [
+        "শনি আৰু মঙ্গলৰ সংযোগৰ বাবে যাতায়াতত বিশেষ সতৰ্কতা অৱলম্বন কৰক।",
+        "কেতুৰ দৃষ্টিত অপ্ৰত্যাশিত খৰচ বাঢ়িব পাৰে। ডাঙৰ লেনদেন স্থগিত ৰাখক।",
+        "ৰাহুৰ প্ৰভাৱত স্বাস্থ্যত সামান্য অসুবিধা হ'ব পাৰে। আহাৰ-বিহাৰত সাৱধান হওক।",
+        "সূৰ্য্য আৰু ৰাহুৰ প্ৰভাৱত বিবাদৰ পৰা আঁতৰি থাকক। সংযত ব্যৱহাৰ কৰক।",
+        "চন্দ্ৰ আৰু কেতুৰ সংযোগত মানসিক অশান্তি বাঢ়িব পাৰে। ধ্যান আৰু জিৰণি লওক।",
+        "মঙ্গল আৰু শনিৰ কঠোৰ দৃষ্টিত খং নিয়ন্ত্ৰণ কৰক; খৰখেদাকৈ কাম নকৰিব।",
+        "বাক্য সংযম বজাই ৰাখক; অন্যথা ঘৰুৱা বা কৰ্মক্ষেত্ৰত ভুল বুজাবুজি হ'ব পাৰে।",
+        "আৰ্থিক বিষয়ত বিশ্বাসী লোকৰ পৰামৰ্শ লৈহে আগবাঢ়ক।",
+        "ধৈৰ্য্য আৰু শান্ত চিত্তে কাম কৰিলে প্ৰতিকূলতা পাৰ কৰিব পাৰিব।"
+      ]
+    };
+
+    const ASPECTS = {
+      career: [
+        "কৰ্মক্ষেত্ৰত উন্নতিৰ যোগ", "নতুন দায়িত্ব লাভ", "সহকৰ্মীৰ সহযোগিতা", "প্ৰমোচন বা স্বীকৃতিৰ আশা",
+        "ব্যৱসায়ত সম্প্ৰসাৰণ", "নতুন সুযোগৰ সন্ধান", "প্ৰকল্পত সফলতা", "কৰ্মসংক্ৰান্তত যাত্ৰা",
+        "উচ্চপদস্থৰ সৈতে আলোচনা", "কৰ্মক্ষেত্ৰত সন্মান লাভ", "নতুন কৌশল শিকাৰ সুযোগ", "পৰিকল্পনা সফল হ'ব",
+        "কামৰ প্ৰশংসা লাভ", "নেতৃত্বৰ দক্ষতা বৃদ্ধি", "দলগত কামত সফলতা", "কামৰ গতি বৃদ্ধি",
+        "পেছাগত স্থিৰতা", "নতুন অংশীদাৰীৰ চিন্তা", "চুক্তি বা কাম লাভ", "কৰ্মস্থলীত শান্তি"
+      ],
+      finance: [
+        "আৰ্থিক লাভৰ সম্ভাৱনা", "সঞ্চয় বৃদ্ধিৰ যোগ", "অপ্ৰত্যাশিত আয়ৰ আশা", "খৰচ নিয়ন্ত্ৰণ কৰক",
+        "ধনৰ আগমন স্বাভাৱিক", "পুৰণি ঋণ পৰিশোধৰ পথ", "বেংকৰ কামত সুবিধা", "বিনিয়োগত সাৱধান হওক",
+        "সম্পত্তি সংক্ৰান্তত আলোচনা", "আৰ্থিক স্থিৰতা বজাই থাকিব", "উপহাৰ বা বৰঙণি লাভ", "ব্যৱসায়ত মধ্যম লাভ",
+        "বকেয়া ধন উদ্ধাৰৰ আশা", "নতুন উৎসৰ পৰা আয়", "পৰিকল্পিত বাজেট মানি চলক", "আৰ্থিক নিৰাপত্তা"
+      ],
+      love: [
+        "পাৰিবাৰিক শান্তি বজাই থাকিব", "সম্পৰ্কত মধুৰতা বাঢ়িব", "শুভ সংবাদ লাভ", "প্ৰেমত বুজাবুজি",
+        "পৰিয়ালৰ সৈতে সুখৰ সময়", "দাম্পত্য জীৱনত সম্প্ৰীতি", "প্ৰিয়জনৰ সহযোগিতা", "পৰিয়ালৰ সমৰ্থন লাভ",
+        "পুৰণি মন-মালিন্য দূৰ", "ঘৰুৱা অনুষ্ঠানৰ যো-জা", "সম্পৰ্কত বিশ্বাস বাঢ়িব", "মনৰ কথা প্ৰকাশৰ সুযোগ",
+        "আত্মীয়ৰ সৈতে সাক্ষাৎ", "সম্পৰ্ক দীৰ্ঘস্থায়ী হ'ব", "প্ৰেমত নিষ্ঠা বজাই থাকিব", "পাৰিবাৰিক মিলন"
+      ],
+      health: [
+        "শৰীৰত উদ্যম থাকিব", "মানসিক শান্তি অনুভৱ", "স্বাস্থ্য উন্নত হ'ব", "ব্যায়ামৰ সুফল লাভ",
+        "শাৰীৰিক শক্তি স্বাভাৱিক", "মানসিক চাপ কমিব", "সতেজ অনুভৱ কৰিব", "পৰ্যাপ্ত পানী খাওক",
+        "নিয়মিত খোজকাঢ়ক", "সুষম আহাৰ গ্ৰহণ কৰক", "টোপনি ভাল হ'ব", "বিশ্ৰামৰ প্ৰয়োজন",
+        "হজমৰ প্ৰতি সচেতন হওক", "প্ৰাণায়ামে সুফল দিব", "স্বাস্থ্যকৰ অভ্যাস গঢ়ক", "মানসিক স্থিৰতা"
+      ]
+    };
+
+    const ZODIAC = [
+      { name: "মেষ", english: "Aries", ruler: "মঙ্গল", icon: "♈" },
+      { name: "বৃষ", english: "Taurus", ruler: "শুক্ৰ", icon: "♉" },
+      { name: "মিথুন", english: "Gemini", ruler: "বুধ", icon: "♊" },
+      { name: "কৰ্কট", english: "Cancer", ruler: "চন্দ্ৰ", icon: "♋" },
+      { name: "সিংহ", english: "Leo", ruler: "সূৰ্য্য", icon: "♌" },
+      { name: "কন্যা", english: "Virgo", ruler: "বুধ", icon: "♍" },
+      { name: "তুলা", english: "Libra", ruler: "শুক্ৰ", icon: "♎" },
+      { name: "বৃশ্চিক", english: "Scorpio", ruler: "মঙ্গল", icon: "♏" },
+      { name: "ধনু", english: "Sagittarius", ruler: "বৃহস্পতি", icon: "♐" },
+      { name: "মকৰ", english: "Capricorn", ruler: "শনি", icon: "♑" },
+      { name: "কুম্ভ", english: "Aquarius", ruler: "শনি", icon: "♒" },
+      { name: "মীন", english: "Pisces", ruler: "বৃহস্পতি", icon: "♓" }
+    ];
+
+    const REMEDIES = {
+      mantra: {
+        "মঙ্গল": "ॐ क्रां क्रीं क्रौं सः भौमाय नमः",
+        "শুক্ৰ": "ॐ द्रां द्रीं द्रौं सः शुक्राय नमः",
+        "বুধ": "ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः",
+        "চন্দ্ৰ": "ॐ श्रां श्रीं श्रौं सः चन्द्राय नमः",
+        "সূৰ্য্য": "ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः",
+        "বৃহস্পতি": "ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः",
+        "শনি": "ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः"
+      },
+      donation: {
+        "মঙ্গল": "ৰঙা বস্ত্ৰ, মচুৰ ডাইল",
+        "শুক্ৰ": "বগা চাউল, মিঠাই",
+        "বুধ": "সেউজীয়া শাক-পাচলি, কিতাপ",
+        "চন্দ্ৰ": "গাখীৰ, চাউল",
+        "সূৰ্য্য": "গুড়, গম",
+        "বৃহস্পতি": "হালধীয়া বস্তু, বুটৰ ডাইল",
+        "শনি": "ক'লা তিল, সৰিয়হৰ তেল"
+      },
+      dayBased: {
+        "সোমবাৰ": "শিৱলিঙ্গত জল আৰু গাখীৰ অৰ্পণ",
+        "মঙলবাৰ": "হনুমান চালিছা পাঠ, ৰঙা ফুল অৰ্পণ",
+        "বুধবাৰ": "গণেশ পূজা, সেউজীয়া বস্ত্ৰ দান",
+        "বৃহস্পতিবাৰ": "বিষ্ণু স্মৰণ, হালধীয়া বস্তু দান",
+        "শুক্ৰবাৰ": "লক্ষ্মী পূজা, বগা মিঠাই অৰ্পণ",
+        "শনিবাৰ": "শনি মন্ত্ৰ জপ, তিল দান",
+        "দেওবাৰ": "সূৰ্য্যক অৰ্ঘ্য অৰ্পণ, ৰঙা ফুল"
+      }
+    };
+
+    const AS_MONTHS = ["জানুৱাৰী", "ফেব্ৰুৱাৰী", "মাৰ্চ", "এপ্ৰিল", "মে'", "জুন", "জুলাই", "আগষ্ট", "ছেপ্টেম্বৰ", "অক্টোবৰ", "নৱেম্বৰ", "ডিচেম্বৰ"];
+    const AS_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toAsNum(n) {
+      return String(n).replace(/\d/g, d => AS_DIGITS[Number(d)]);
+    }
+
+    function formatAssameseDate(dateObj, panchang) {
+      const d = toAsNum(dateObj.getDate());
+      const m = AS_MONTHS[dateObj.getMonth()];
+      const y = toAsNum(dateObj.getFullYear());
+      const dayName = panchang.Day.name;
+      return `${d} ${m} ${y}, ${dayName}`;
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function predictForSign(sign, panchang) {
+      const baseKey = `${panchang.Day.name}|${panchang.Tithi.name}|${panchang.Nakshatra.name}|${panchang.Yoga.name}|${sign.name}|${sign.ruler}`;
+      const baseHash = hashString(baseKey);
+
+      const weights = [0.2, 0.35, 0.3, 0.15];
+      const toneKeys = Object.keys(TONES);
+      const r = (baseHash % 100) / 100;
+      let cum = 0;
+      let toneKey = toneKeys[0];
+      for (let i = 0; i < toneKeys.length; i++) {
+        cum += weights[i];
+        if (r <= cum) {
+          toneKey = toneKeys[i];
+          break;
+        }
+      }
+
+      const pick = (arr, salt) => arr[hashString(`${baseKey}|${salt}`) % arr.length];
+
+      return {
+        toneKey,
+        tone: TONES[toneKey],
+        prediction: pick(PREDICTIONS[toneKey], "main"),
+        career: pick(ASPECTS.career, "career"),
+        finance: pick(ASPECTS.finance, "finance"),
+        love: pick(ASPECTS.love, "love"),
+        health: pick(ASPECTS.health, "health")
+      };
+    }
+
+    // ============================================================
+    // UI State & Rendering
+    // ============================================================
+    let activeDate = new Date();
+    let activeSignIndex = 0;
+    let currentPanchang = null;
+    let currentPredictions = [];
+
+    function computeAndRender(selectMoonSignOnFirstLoad = false) {
+      currentPanchang = PanchangEngine.calculate(activeDate);
+      currentPredictions = ZODIAC.map(sign => predictForSign(sign, currentPanchang));
+
+      if (selectMoonSignOnFirstLoad && currentPanchang.Raasi && typeof currentPanchang.Raasi.index === "number") {
+        activeSignIndex = currentPanchang.Raasi.index;
+      }
+
+      renderPicker();
+      renderSingleCard();
+      renderAllGrid();
+    }
+
+    function renderPicker() {
+      const picker = document.getElementById("rashiPicker");
+      picker.innerHTML = "";
+      const moonIdx = currentPanchang.Raasi.index;
+
+      ZODIAC.forEach((sign, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rashi-chip" + (idx === activeSignIndex ? " active" : "") + (idx === moonIdx ? " moon-sign" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", idx === activeSignIndex ? "true" : "false");
+        btn.innerHTML = `<span class="sym">${sign.icon}</span><span class="lbl">${sign.name}</span>`;
+        btn.addEventListener("click", () => {
+          activeSignIndex = idx;
+          renderPicker();
+          renderSingleCard();
+        });
+        picker.appendChild(btn);
+      });
+    }
+
+    function renderSingleCard() {
+      const sign = ZODIAC[activeSignIndex];
+      const pred = currentPredictions[activeSignIndex];
+      const p = currentPanchang;
+      const isMoonSign = sign.name === p.Raasi.name;
+
+      document.getElementById("cardDateText").textContent = formatAssameseDate(activeDate, p);
+      document.getElementById("cardOrb").textContent = sign.icon;
+      document.getElementById("cardNameAs").textContent = `${sign.name} ৰাশি`;
+      document.getElementById("moonBadge").hidden = !isMoonSign;
+      document.getElementById("cardNameEn").textContent = `${sign.english} • অধিপতি: ${sign.ruler}`;
+
+      const toneEl = document.getElementById("cardTone");
+      toneEl.innerHTML = `<span class="tone-dot" style="background:${pred.tone.dot}"></span><span>${pred.tone.label}</span>`;
+      toneEl.style.backgroundColor = pred.tone.bg;
+      toneEl.style.color = pred.tone.text;
+      toneEl.style.borderColor = pred.tone.border;
+
+      document.getElementById("pDay").textContent = p.Day.name;
+      document.getElementById("pTithi").textContent = p.Tithi.name;
+      document.getElementById("pNakshatra").textContent = p.Nakshatra.name;
+
+      document.getElementById("cardPrediction").textContent = pred.prediction;
+      document.getElementById("aspCareer").textContent = pred.career;
+      document.getElementById("aspFinance").textContent = pred.finance;
+      document.getElementById("aspLove").textContent = pred.love;
+      document.getElementById("aspHealth").textContent = pred.health;
+
+      document.getElementById("remRulerTag").textContent = `গ্ৰহ: ${sign.ruler}`;
+      document.getElementById("remMantra").textContent = REMEDIES.mantra[sign.ruler] || "—";
+      document.getElementById("remDonation").textContent = REMEDIES.donation[sign.ruler] || "—";
+      document.getElementById("remDay").textContent = REMEDIES.dayBased[p.Day.name] || "—";
+
+      document.getElementById("footerYoga").textContent = `যোগ: ${p.Yoga.name} • কৰণ: ${p.Karna.name}`;
+    }
+
+    function renderAllGrid() {
+      const p = currentPanchang;
+      const moonIdx = p.Raasi.index;
+      document.getElementById("allDateText").textContent = formatAssameseDate(activeDate, p);
+      document.getElementById("allSubMeta").textContent = `চন্দ্ৰ ৰাশি: ${p.Raasi.name} • কৰণ: ${p.Karna.name}`;
+      document.getElementById("allPDay").textContent = p.Day.name;
+      document.getElementById("allPTithi").textContent = p.Tithi.name;
+      document.getElementById("allPNakshatra").textContent = p.Nakshatra.name;
+      document.getElementById("allFooterYoga").textContent = `যোগ: ${p.Yoga.name}`;
+
+      const grid = document.getElementById("allGrid");
+      grid.innerHTML = "";
+
+      ZODIAC.forEach((sign, idx) => {
+        const pred = currentPredictions[idx];
+        const isMoon = idx === moonIdx;
+        const cell = document.createElement("div");
+        cell.className = "mini-rashi" + (isMoon ? " moon-sign" : "");
+        cell.innerHTML = `
+          <div class="mini-top">
+            <span class="mini-name">
+              <span class="mini-emblem">${sign.icon}</span>
+              <span>${sign.name}</span>
+              ${isMoon ? '<span class="mini-moon-tag" title="চন্দ্ৰ ৰাশি">☾</span>' : ''}
+            </span>
+            <span class="tone-pill mini-tone" style="background:${pred.tone.bg};color:${pred.tone.text};border-color:${pred.tone.border}">
+              <span class="tone-dot" style="background:${pred.tone.dot}"></span>${pred.tone.label}
+            </span>
+          </div>
+          <div class="mini-text">${pred.prediction}</div>
+        `;
+        cell.addEventListener("click", () => {
+          activeSignIndex = idx;
+          setViewMode("single");
+          renderPicker();
+          renderSingleCard();
+        });
+        grid.appendChild(cell);
+      });
+    }
+
+    let activeMode = "all";
+
+    function setViewMode(mode) {
+      activeMode = mode === "single" ? "single" : "all";
+      const singleView = document.getElementById("singleView");
+      const allView = document.getElementById("allView");
+      const btnSingle = document.getElementById("modeSingleBtn");
+      const btnAll = document.getElementById("modeAllBtn");
+
+      if (activeMode === "all") {
+        singleView.classList.add("hidden");
+        allView.classList.add("active");
+        btnAll.classList.add("active");
+        btnSingle.classList.remove("active");
+      } else {
+        singleView.classList.remove("hidden");
+        allView.classList.remove("active");
+        btnSingle.classList.add("active");
+        btnAll.classList.remove("active");
+      }
+    }
+
+    // ============================================================
+    // Fixed Share URL & Live Banner
+    // ============================================================
+    const DEFAULT_SHARE_URL = "https://play.google.com/store/apps/details?id=com.Ajoyllc.rashifal";
+
+    function getDisplayUrl(raw) {
+      return String(raw || "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+    }
+
+    function updateUrlBanners() {
+      const text = `🌐 ${getDisplayUrl(DEFAULT_SHARE_URL)}`;
+      document.getElementById("singleUrlBanner").textContent = text;
+      document.getElementById("allUrlBanner").textContent = text;
+    }
+
+    // ============================================================
+    // High-DPI Canvas Screenshot Renderer & WhatsApp Share
+    // ============================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("shareToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rad = typeof r === "number" ? { tl: r, tr: r, br: r, bl: r } : r;
+      ctx.beginPath();
+      ctx.moveTo(x + rad.tl, y);
+      ctx.lineTo(x + w - rad.tr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad.tr);
+      ctx.lineTo(x + w, y + h - rad.br);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad.br, y + h);
+      ctx.lineTo(x + rad.bl, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad.bl);
+      ctx.lineTo(x, y + rad.tl);
+      ctx.quadraticCurveTo(x, y, x + rad.tl, y);
+      ctx.closePath();
+    }
+
+    function wrapLines(ctx, text, maxWidth, maxLines = 10) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(test).width <= maxWidth) {
+          line = test;
+        } else {
+          if (line) lines.push(line);
+          line = words[i];
+          if (lines.length === maxLines - 1) {
+            let rem = [line, ...words.slice(i + 1)].join(" ");
+            while (ctx.measureText(rem + "…").width > maxWidth && rem.length > 1) {
+              rem = rem.slice(0, -1);
+            }
+            lines.push(rem + (i + 1 < words.length || ctx.measureText(line).width > maxWidth ? "…" : ""));
+            return lines;
+          }
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    async function renderCardToBlob() {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (_) {}
+      }
+
+      const fontAs = '"Noto Sans Bengali", system-ui, sans-serif';
+      const fontLat = '"Inter", system-ui, sans-serif';
+      const W = 860;
+      const PAD = 24;
+      const cardW = W - PAD * 2;
+      const displayUrl = getDisplayUrl(DEFAULT_SHARE_URL);
+      const p = currentPanchang;
+      const dateStr = formatAssameseDate(activeDate, p);
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      if (activeMode === "all") {
+        // Pre-measure 6 rows of 2 cards
+        const gridPad = 18;
+        const colGap = 14;
+        const rowGap = 14;
+        const cellW = (cardW - gridPad * 2 - colGap) / 2;
+        const textMaxW = cellW - 28;
+        ctx.font = `400 22px ${fontAs}`;
+        const cellLayouts = ZODIAC.map((sign, idx) => {
+          const pred = currentPredictions[idx];
+          const lines = wrapLines(ctx, pred.prediction, textMaxW, 3);
+          return { sign, pred, lines, h: 68 + lines.length * 30 + 18 };
+        });
+        const rowHeights = [];
+        for (let r = 0; r < 6; r++) {
+          rowHeights.push(Math.max(cellLayouts[r * 2].h, cellLayouts[r * 2 + 1].h));
+        }
+
+        const headH = 128;
+        const panH = 82;
+        const gridH = gridPad * 2 + rowHeights.reduce((a, b) => a + b, 0) + rowGap * 5;
+        const footH = 56;
+        const urlH = displayUrl ? 50 : 0;
+        const cardH = headH + panH + gridH + footH + urlH;
+        const H = cardH + PAD * 2;
+
+        canvas.width = W;
+        canvas.height = H;
+
+        // Outer backdrop
+        ctx.fillStyle = "#e6e1d7";
+        ctx.fillRect(0, 0, W, H);
+
+        // Card container
+        ctx.save();
+        roundRectPath(ctx, PAD, PAD, cardW, cardH, 28);
+        ctx.clip();
+
+        // Header
+        const grad = ctx.createLinearGradient(PAD, PAD, PAD + cardW, PAD + headH);
+        grad.addColorStop(0, "#111c33");
+        grad.addColorStop(0.65, "#1c2e54");
+        grad.addColorStop(1, "#243b69");
+        ctx.fillStyle = grad;
+        ctx.fillRect(PAD, PAD, cardW, headH);
+
+        ctx.fillStyle = "#e7c67e";
+        ctx.font = `700 32px ${fontAs}`;
+        ctx.fillText("☉ আজিৰ ১২ ৰাশিফল", PAD + 26, PAD + 56);
+
+        ctx.fillStyle = "rgba(249, 247, 242, 0.84)";
+        ctx.font = `500 21px ${fontAs}`;
+        ctx.fillText(`চন্দ্ৰ ৰাশি: ${p.Raasi.name} • কৰণ: ${p.Karna.name}`, PAD + 26, PAD + 94);
+
+        // Date pill
+        ctx.font = `600 21px ${fontAs}`;
+        const datePillW = ctx.measureText(dateStr).width + 28;
+        const datePillX = PAD + cardW - 24 - datePillW;
+        roundRectPath(ctx, datePillX, PAD + 34, datePillW, 48, 12);
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(231,198,126,0.45)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#f9f7f2";
+        ctx.fillText(dateStr, datePillX + 14, PAD + 65);
+
+        // Gold border under header
+        ctx.fillStyle = "#c9973b";
+        ctx.fillRect(PAD, PAD + headH - 4, cardW, 4);
+
+        // Panchang strip
+        const panY = PAD + headH;
+        ctx.fillStyle = "#f8f6f1";
+        ctx.fillRect(PAD, panY, cardW, panH);
+        const panItems = [
+          ["বাৰ", p.Day.name],
+          ["তিথি", p.Tithi.name],
+          ["নক্ষত্ৰ", p.Nakshatra.name]
+        ];
+        panItems.forEach(([k, v], i) => {
+          const cx = PAD + (cardW / 3) * (i + 0.5);
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#5a6478";
+          ctx.font = `600 19px ${fontAs}`;
+          ctx.fillText(k, cx, panY + 30);
+          ctx.fillStyle = "#172033";
+          ctx.font = `700 22px ${fontAs}`;
+          ctx.fillText(v, cx, panY + 62);
+        });
+        ctx.textAlign = "left";
+
+        // Hairline
+        ctx.fillStyle = "#e4ded2";
+        ctx.fillRect(PAD, panY + panH - 2, cardW, 2);
+
+        // Grid background
+        const gridY = panY + panH;
+        ctx.fillStyle = "#f8f6f1";
+        ctx.fillRect(PAD, gridY, cardW, gridH);
+
+        let curY = gridY + gridPad;
+        for (let r = 0; r < 6; r++) {
+          const rh = rowHeights[r];
+          for (let c = 0; c < 2; c++) {
+            const idx = r * 2 + c;
+            const item = cellLayouts[idx];
+            const isMoon = idx === p.Raasi.index;
+            const cx = PAD + gridPad + c * (cellW + colGap);
+
+            roundRectPath(ctx, cx, curY, cellW, rh, 16);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.strokeStyle = isMoon ? "#c9973b" : "#e4ded2";
+            ctx.lineWidth = isMoon ? 2.5 : 1.5;
+            ctx.stroke();
+
+            // Emblem circle
+            ctx.beginPath();
+            ctx.arc(cx + 30, curY + 32, 17, 0, Math.PI * 2);
+            ctx.fillStyle = isMoon ? "rgba(201,151,59,0.18)" : "rgba(20,34,61,0.08)";
+            ctx.fill();
+            ctx.fillStyle = isMoon ? "#8f6517" : "#14223d";
+            ctx.font = `700 22px ${fontAs}`;
+            ctx.textAlign = "center";
+            ctx.fillText(item.sign.icon, cx + 30, curY + 39);
+            ctx.textAlign = "left";
+
+            // Sign name
+            ctx.fillStyle = "#172033";
+            ctx.font = `700 24px ${fontAs}`;
+            ctx.fillText(item.sign.name + (isMoon ? " ☾" : ""), cx + 56, curY + 39);
+
+            // Tone pill
+            ctx.font = `700 18px ${fontAs}`;
+            const tLabel = item.pred.tone.label;
+            const pillW = ctx.measureText(tLabel).width + 32;
+            const pillX = cx + cellW - 14 - pillW;
+            roundRectPath(ctx, pillX, curY + 17, pillW, 30, 15);
+            ctx.fillStyle = item.pred.tone.bg;
+            ctx.fill();
+            ctx.strokeStyle = item.pred.tone.border;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(pillX + 13, curY + 32, 5, 0, Math.PI * 2);
+            ctx.fillStyle = item.pred.tone.dot;
+            ctx.fill();
+            ctx.fillStyle = item.pred.tone.text;
+            ctx.fillText(tLabel, pillX + 23, curY + 38);
+
+            // Prediction lines
+            ctx.fillStyle = "#5a6478";
+            ctx.font = `400 22px ${fontAs}`;
+            item.lines.forEach((ln, li) => {
+              ctx.fillText(ln, cx + 14, curY + 76 + li * 30);
+            });
+          }
+          curY += rh + rowGap;
+        }
+
+        // Footer
+        const footY = gridY + gridH;
+        ctx.fillStyle = "#f8f6f1";
+        ctx.fillRect(PAD, footY, cardW, footH);
+        ctx.fillStyle = "#e4ded2";
+        ctx.fillRect(PAD, footY, cardW, 2);
+        ctx.fillStyle = "#5a6478";
+        ctx.font = `600 20px ${fontAs}`;
+        ctx.fillText("পাঁচাং ভিত্তিক দৈনিক ৰাশিফল", PAD + 22, footY + 35);
+        ctx.textAlign = "right";
+        ctx.fillText(`যোগ: ${p.Yoga.name}`, PAD + cardW - 22, footY + 35);
+        ctx.textAlign = "left";
+
+        // Custom URL banner
+        if (displayUrl) {
+          const urlY = footY + footH;
+          ctx.fillStyle = "#14223d";
+          ctx.fillRect(PAD, urlY, cardW, urlH);
+          ctx.fillStyle = "#e7c67e";
+          ctx.font = `600 20px ${fontLat}`;
+          ctx.textAlign = "center";
+          ctx.fillText(`🌐 ${displayUrl}`, PAD + cardW / 2, urlY + 32, cardW - 36);
+          ctx.textAlign = "left";
+        }
+
+        ctx.restore();
+
+        // Outer border
+        roundRectPath(ctx, PAD, PAD, cardW, cardH, 28);
+        ctx.strokeStyle = "#d9d1c2";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      } else {
+        // Single Rashi Detailed Card
+        const sign = ZODIAC[activeSignIndex];
+        const pred = currentPredictions[activeSignIndex];
+        const isMoon = sign.name === p.Raasi.name;
+        const innerW = cardW - 52;
+
+        ctx.font = `400 27px ${fontAs}`;
+        const predLines = wrapLines(ctx, pred.prediction, innerW - 28, 6);
+        const predBoxH = 26 + predLines.length * 38;
+
+        const aspBoxW = (innerW - 14) / 2;
+        const aspects = [
+          ["💼 কৰ্মজীৱন", pred.career],
+          ["💰 অৰ্থনৈতিক", pred.finance],
+          ["❤️ প্ৰেম-সম্পৰ্ক", pred.love],
+          ["🌿 স্বাস্থ্য", pred.health]
+        ];
+        ctx.font = `500 23px ${fontAs}`;
+        const aspLayouts = aspects.map(([lbl, val]) => {
+          const lns = wrapLines(ctx, val, aspBoxW - 28, 3);
+          return { lbl, lns, h: 48 + lns.length * 30 + 14 };
+        });
+        const aspRow1H = Math.max(aspLayouts[0].h, aspLayouts[1].h);
+        const aspRow2H = Math.max(aspLayouts[2].h, aspLayouts[3].h);
+
+        const remItems = [
+          ["মন্ত্ৰ:", REMEDIES.mantra[sign.ruler] || "—"],
+          ["দান:", REMEDIES.donation[sign.ruler] || "—"],
+          ["দিন বিশেষ:", REMEDIES.dayBased[p.Day.name] || "—"]
+        ];
+        ctx.font = `400 22px ${fontAs}`;
+        const remLines = remItems.map(([k, v]) => wrapLines(ctx, `${k} ${v}`, innerW - 32, 2));
+        const remH = 54 + remLines.reduce((acc, ls) => acc + ls.length * 30 + 6, 0) + 12;
+
+        const headH = 188;
+        const panH = 84;
+        const bodyH = 26 + predBoxH + 18 + aspRow1H + 14 + aspRow2H + 18 + remH + 24;
+        const footH = 54;
+        const urlH = displayUrl ? 50 : 0;
+        const cardH = headH + panH + bodyH + footH + urlH;
+        const H = cardH + PAD * 2;
+
+        canvas.width = W;
+        canvas.height = H;
+
+        ctx.fillStyle = "#e6e1d7";
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        roundRectPath(ctx, PAD, PAD, cardW, cardH, 28);
+        ctx.clip();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(PAD, PAD, cardW, cardH);
+
+        // Header
+        const grad = ctx.createLinearGradient(PAD, PAD, PAD + cardW, PAD + headH);
+        grad.addColorStop(0, "#111c33");
+        grad.addColorStop(0.65, "#1c2e54");
+        grad.addColorStop(1, "#243b69");
+        ctx.fillStyle = grad;
+        ctx.fillRect(PAD, PAD, cardW, headH);
+
+        ctx.fillStyle = "#e7c67e";
+        ctx.font = `700 22px ${fontAs}`;
+        ctx.fillText("☉ আজিৰ ৰাশিফল", PAD + 26, PAD + 44);
+        ctx.fillStyle = "rgba(249,247,242,0.88)";
+        ctx.font = `600 21px ${fontAs}`;
+        ctx.textAlign = "right";
+        ctx.fillText(dateStr, PAD + cardW - 26, PAD + 44);
+        ctx.textAlign = "left";
+
+        ctx.fillStyle = "rgba(231,198,126,0.25)";
+        ctx.fillRect(PAD + 26, PAD + 62, cardW - 52, 2);
+
+        // Orb
+        ctx.beginPath();
+        ctx.arc(PAD + 64, PAD + 124, 36, 0, Math.PI * 2);
+        ctx.fillStyle = "#dfae4d";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.6)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = "#14223d";
+        ctx.font = `700 40px ${fontAs}`;
+        ctx.textAlign = "center";
+        ctx.fillText(sign.icon, PAD + 64, PAD + 137);
+        ctx.textAlign = "left";
+
+        // Titles
+        ctx.fillStyle = "#f9f7f2";
+        ctx.font = `700 36px ${fontAs}`;
+        ctx.fillText(`${sign.name} ৰাশি` + (isMoon ? " (চন্দ্ৰ)" : ""), PAD + 116, PAD + 118);
+        ctx.fillStyle = "rgba(249,247,242,0.78)";
+        ctx.font = `500 21px ${fontLat}`;
+        ctx.fillText(`${sign.english} • অধিপতি: ${sign.ruler}`, PAD + 116, PAD + 152);
+
+        // Tone pill
+        ctx.font = `700 21px ${fontAs}`;
+        const tLabel = pred.tone.label;
+        const tpW = ctx.measureText(tLabel).width + 42;
+        const tpX = PAD + cardW - 26 - tpW;
+        roundRectPath(ctx, tpX, PAD + 102, tpW, 40, 20);
+        ctx.fillStyle = pred.tone.bg;
+        ctx.fill();
+        ctx.strokeStyle = pred.tone.border;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(tpX + 16, PAD + 122, 6, 0, Math.PI * 2);
+        ctx.fillStyle = pred.tone.dot;
+        ctx.fill();
+        ctx.fillStyle = pred.tone.text;
+        ctx.fillText(tLabel, tpX + 28, PAD + 129);
+
+        ctx.fillStyle = "#c9973b";
+        ctx.fillRect(PAD, PAD + headH - 4, cardW, 4);
+
+        // Panchang strip
+        const panY = PAD + headH;
+        ctx.fillStyle = "#f8f6f1";
+        ctx.fillRect(PAD, panY, cardW, panH);
+        [
+          ["বাৰ", p.Day.name],
+          ["তিথি", p.Tithi.name],
+          ["নক্ষত্ৰ", p.Nakshatra.name]
+        ].forEach(([k, v], i) => {
+          const cx = PAD + (cardW / 3) * (i + 0.5);
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#5a6478";
+          ctx.font = `600 19px ${fontAs}`;
+          ctx.fillText(k, cx, panY + 30);
+          ctx.fillStyle = "#172033";
+          ctx.font = `700 22px ${fontAs}`;
+          ctx.fillText(v, cx, panY + 62);
+        });
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#e4ded2";
+        ctx.fillRect(PAD, panY + panH - 2, cardW, 2);
+
+        // Prediction box
+        let y = panY + panH + 24;
+        const bx = PAD + 26;
+        roundRectPath(ctx, bx, y, innerW, predBoxH, 14);
+        ctx.fillStyle = "#f8f6f1";
+        ctx.fill();
+        ctx.fillStyle = "#c9973b";
+        ctx.fillRect(bx, y, 7, predBoxH);
+        ctx.fillStyle = "#172033";
+        ctx.font = `400 27px ${fontAs}`;
+        predLines.forEach((ln, i) => ctx.fillText(ln, bx + 20, y + 40 + i * 38));
+        y += predBoxH + 18;
+
+        // Aspects 2x2
+        const drawAsp = (item, x, ay, h) => {
+          roundRectPath(ctx, x, ay, aspBoxW, h, 16);
+          ctx.fillStyle = "#f8f6f1";
+          ctx.fill();
+          ctx.strokeStyle = "#e4ded2";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = "#213760";
+          ctx.font = `700 20px ${fontAs}`;
+          ctx.fillText(item.lbl, x + 14, ay + 32);
+          ctx.fillStyle = "#172033";
+          ctx.font = `500 23px ${fontAs}`;
+          item.lns.forEach((ln, i) => ctx.fillText(ln, x + 14, ay + 64 + i * 30));
+        };
+        drawAsp(aspLayouts[0], bx, y, aspRow1H);
+        drawAsp(aspLayouts[1], bx + aspBoxW + 14, y, aspRow1H);
+        y += aspRow1H + 14;
+        drawAsp(aspLayouts[2], bx, y, aspRow2H);
+        drawAsp(aspLayouts[3], bx + aspBoxW + 14, y, aspRow2H);
+        y += aspRow2H + 18;
+
+        // Remedies
+        roundRectPath(ctx, bx, y, innerW, remH, 16);
+        ctx.fillStyle = "rgba(20,34,61,0.035)";
+        ctx.fill();
+        ctx.setLineDash([7, 5]);
+        ctx.strokeStyle = "#c8bca6";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#14223d";
+        ctx.font = `700 22px ${fontAs}`;
+        ctx.fillText("📿 আজিৰ প্ৰতিকাৰ", bx + 16, y + 34);
+        ctx.textAlign = "right";
+        ctx.font = `600 20px ${fontAs}`;
+        ctx.fillText(`গ্ৰহ: ${sign.ruler}`, bx + innerW - 16, y + 34);
+        ctx.textAlign = "left";
+
+        let ry = y + 66;
+        ctx.font = `400 22px ${fontAs}`;
+        ctx.fillStyle = "#172033";
+        remLines.forEach(lns => {
+          lns.forEach(ln => {
+            ctx.fillText(ln, bx + 16, ry);
+            ry += 30;
+          });
+          ry += 6;
+        });
+
+        // Footer
+        const footY = panY + panH + bodyH;
+        ctx.fillStyle = "#f8f6f1";
+        ctx.fillRect(PAD, footY, cardW, footH);
+        ctx.fillStyle = "#e4ded2";
+        ctx.fillRect(PAD, footY, cardW, 2);
+        ctx.fillStyle = "#5a6478";
+        ctx.font = `600 20px ${fontAs}`;
+        ctx.fillText(`যোগ: ${p.Yoga.name} • কৰণ: ${p.Karna.name}`, PAD + 22, footY + 34);
+        ctx.textAlign = "right";
+        ctx.fillText("পাঁচাং ভিত্তিক মাৰ্গদৰ্শন", PAD + cardW - 22, footY + 34);
+        ctx.textAlign = "left";
+
+        if (displayUrl) {
+          const urlY = footY + footH;
+          ctx.fillStyle = "#14223d";
+          ctx.fillRect(PAD, urlY, cardW, urlH);
+          ctx.fillStyle = "#e7c67e";
+          ctx.font = `600 20px ${fontLat}`;
+          ctx.textAlign = "center";
+          ctx.fillText(`🌐 ${displayUrl}`, PAD + cardW / 2, urlY + 32, cardW - 36);
+          ctx.textAlign = "left";
+        }
+
+        ctx.restore();
+
+        roundRectPath(ctx, PAD, PAD, cardW, cardH, 28);
+        ctx.strokeStyle = "#d9d1c2";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error("Canvas export failed"));
+        }, "image/png");
+      });
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    function getFileName() {
+      const y = activeDate.getFullYear();
+      const m = String(activeDate.getMonth() + 1).padStart(2, "0");
+      const d = String(activeDate.getDate()).padStart(2, "0");
+      const tag = activeMode === "all" ? "12-rashi" : ZODIAC[activeSignIndex].english.toLowerCase();
+      return `rashifal-${tag}-${y}-${m}-${d}.png`;
+    }
+
+    function buildShareMessage() {
+      const p = currentPanchang;
+      const dateStr = formatAssameseDate(activeDate, p);
+      const cleanUrl = DEFAULT_SHARE_URL;
+      let msg = "";
+      if (activeMode === "all") {
+        msg = `☉ *আজিৰ ১২ ৰাশিফল* (${dateStr})\nতিথি: ${p.Tithi.name} • নক্ষত্ৰ: ${p.Nakshatra.name}`;
+      } else {
+        const sign = ZODIAC[activeSignIndex];
+        const pred = currentPredictions[activeSignIndex];
+        msg = `☉ *${sign.name} ৰাশিফল* (${dateStr})\n${pred.prediction}`;
+      }
+      if (cleanUrl) {
+        msg += `\n\n🔗 ${cleanUrl}`;
+      }
+      return msg;
+    }
+
+    async function handleDownloadPng() {
+      const btn = document.getElementById("downloadPngBtn");
+      btn.disabled = true;
+      try {
+        const blob = await renderCardToBlob();
+        triggerDownload(blob, getFileName());
+        showToast("ফটো সফলভাৱে ডাউনলোড হৈছে!");
+      } catch (err) {
+        console.error(err);
+        showToast("ফটো তৈয়াৰ কৰাত সমস্যা হৈছে।");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleShareWhatsApp() {
+      const btn = document.getElementById("shareWaBtn");
+      btn.disabled = true;
+      try {
+        const blob = await renderCardToBlob();
+        const filename = getFileName();
+        const file = new File([blob], filename, { type: "image/png" });
+        const message = buildShareMessage();
+        const cleanUrl = DEFAULT_SHARE_URL;
+
+        // Mobile browsers supporting Web Share API with files (sends PNG + text/URL directly to WhatsApp)
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: "আজিৰ ৰাশিফল",
+              text: message
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        // Desktop / fallback: download PNG + open WhatsApp with custom URL text
+        triggerDownload(blob, filename);
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        showToast(cleanUrl
+          ? "ফটো ডাউনলোড হৈছে — WhatsApp ত ফটোখন সংলগ্ন কৰক।"
+          : "ফটো ডাউনলোড হৈছে — WhatsApp ত শ্বেয়াৰ কৰক।");
+      } catch (err) {
+        console.error(err);
+        showToast("শ্বেয়াৰ কৰাত সমস্যা হৈছে।");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("downloadPngBtn").addEventListener("click", handleDownloadPng);
+    document.getElementById("shareWaBtn").addEventListener("click", handleShareWhatsApp);
+
+    document.getElementById("modeSingleBtn").addEventListener("click", () => setViewMode("single"));
+    document.getElementById("modeAllBtn").addEventListener("click", () => setViewMode("all"));
+
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      activeDate = new Date(activeDate.getTime() - 86400000);
+      computeAndRender(false);
+    });
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      activeDate = new Date(activeDate.getTime() + 86400000);
+      computeAndRender(false);
+    });
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      activeDate = new Date();
+      computeAndRender(false);
+    });
+
+    updateUrlBanners();
+    computeAndRender(true);
+  </script>
+</body>
+</html>
